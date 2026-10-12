@@ -114,8 +114,7 @@ class FastApiAppPool:
                 self.__cache_sequences[key] = value
 
     def _check_cache(self, env: Environment) -> None:
-        cache_sequences = env.registry.cache_sequences
-        for key, value in cache_sequences.items():
+        for key, (value, _cache) in env.registry.registry_caches__.items():
             if (
                 value != self.get_cache_sequence(key)
                 and self.get_cache_sequence(key) != 0
