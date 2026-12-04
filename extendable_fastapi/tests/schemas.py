@@ -53,7 +53,8 @@ class SearchResponse(ExtendableBaseModel, Generic[_T]):
 class UserSearchResponse(SearchResponse[User]):
     """We declare the generic type of the items of the list as User
     which is the base model of the extended. When used, it should be resolved
-    to ExtendedUser, but items of PrivateUser class must stay private and not be returned"""
+    to ExtendedUser, but items of PrivateUser class must stay private and not be
+    returned"""
 
 
 # Customer models: same as above but with extra="forbid"
