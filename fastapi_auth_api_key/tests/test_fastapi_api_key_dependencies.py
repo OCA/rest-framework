@@ -79,7 +79,7 @@ class TestFastapiAuthApiKey(TransactionCase):
         # An exception is raised when no api key record is found
         with self.assertRaises(HTTPException) as error:
             authenticated_auth_api_key("404", self.demo_env, self.demo_endpoint)
-        self.assertEqual(error.exception.detail, ("The key 404 is not allowed",))
+        self.assertEqual(error.exception.detail, ("The API key is not allowed",))
 
     def test_authenticated_auth_api_key_unauthorized_key(self):
         # An exception is raised when unauthorized api key record is found
