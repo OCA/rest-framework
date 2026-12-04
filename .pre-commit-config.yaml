@@ -4,7 +4,6 @@ exclude: |
   ^base_rest/|
   ^base_rest_auth_api_key/|
   ^base_rest_pydantic/|
-  ^extendable/|
   ^pydantic/|
   ^rest_log/|
   # END NOT INSTALLABLE ADDONS
