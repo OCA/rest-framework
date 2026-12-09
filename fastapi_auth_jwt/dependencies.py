@@ -16,7 +16,7 @@ from odoo.addons.auth_jwt.exceptions import (
     UnauthorizedMissingCookie,
 )
 from odoo.addons.auth_jwt.models.auth_jwt_validator import AuthJwtValidator
-from odoo.addons.base.models.res_partner import Partner
+from odoo.addons.base.models.res_partner import ResPartner
 from odoo.addons.fastapi.dependencies import odoo_env
 
 from fastapi import Depends, HTTPException, Request, Response
@@ -122,14 +122,19 @@ def auth_jwt_default_validator_name() -> str | None:
 
 
 def auth_jwt_http_header_authorization(
+    request: Request,
     credentials: Annotated[
         HTTPAuthorizationCredentials | None,
         Depends(HTTPBearer(auto_error=False)),
     ],
 ):
-    if credentials is None:
-        return None
-    return credentials.credentials
+    if credentials is not None:
+        return credentials.credentials
+    # Header present but not a valid bearer token: reject instead of anonymous
+    if request.headers.get("Authorization"):
+        _logger.info("Malformed authorization header.")
+        raise HTTPException(status_code=HTTP_401_UNAUTHORIZED)
+    return None
 
 
 class BaseAuthJwt:  # noqa: B903
@@ -187,7 +192,7 @@ class AuthJwtPartner(BaseAuthJwt):
             Environment,
             Depends(odoo_env),
         ],
-    ) -> Partner:
+    ) -> ResPartner:
         validator = _get_auth_jwt_validator(
             self.validator_name or default_validator_name, env
         )

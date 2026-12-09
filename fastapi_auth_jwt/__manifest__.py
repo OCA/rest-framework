@@ -5,7 +5,7 @@
     "name": "FastAPI Auth JWT support",
     "summary": """
         JWT bearer token authentication for FastAPI.""",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "license": "LGPL-3",
     "author": "ACSONE SA/NV,Odoo Community Association (OCA)",
     "maintainers": ["sbidoul"],
