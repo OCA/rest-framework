@@ -1,2 +1,4 @@
 odoo_test_helper
 httpx2
+odoo-addon-endpoint-route-handler @ git+https://github.com/OCA/web-api@refs/pull/177/head#subdirectory=endpoint_route_handler
+odoo-addon-auth_jwt @ git+https://github.com/OCA/server-auth.git@refs/pull/1101/head#subdirectory=auth_jwt
