@@ -122,14 +122,19 @@ def auth_jwt_default_validator_name() -> str | None:
 
 
 def auth_jwt_http_header_authorization(
+    request: Request,
     credentials: Annotated[
         HTTPAuthorizationCredentials | None,
         Depends(HTTPBearer(auto_error=False)),
     ],
 ):
-    if credentials is None:
-        return None
-    return credentials.credentials
+    if credentials is not None:
+        return credentials.credentials
+    # Header present but not a valid bearer token: reject instead of anonymous
+    if request.headers.get("Authorization"):
+        _logger.info("Malformed authorization header.")
+        raise HTTPException(status_code=HTTP_401_UNAUTHORIZED)
+    return None
 
 
 class BaseAuthJwt:

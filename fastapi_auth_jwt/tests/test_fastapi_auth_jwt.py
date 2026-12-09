@@ -168,6 +168,17 @@ class TestFastapiAuthJwt(FastAPITransactionCase):
         token = self._token(exp=int(time.time()) - 60)
         self.assertEqual(self._get("/optional_payload", token).status_code, 401)
 
+    def _get_raw_auth(self, path, authorization):
+        with self._create_test_client() as client:
+            return client.get(path, headers={"Authorization": authorization})
+
+    def test_optional_malformed_header(self):
+        for path in ("/optional_payload", "/optional_partner"):
+            for header in ("Basic xyz", "Bearer", "Bearer ", "Token abc", "garbage"):
+                with self.subTest(path=path, header=header):
+                    response = self._get_raw_auth(path, header)
+                    self.assertEqual(response.status_code, 401, response.text)
+
     # --- AuthJwtPartner -----------------------------------------------------
 
     def test_partner_ok(self):
