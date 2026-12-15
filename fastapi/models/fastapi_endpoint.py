@@ -146,7 +146,7 @@ class FastapiEndpoint(models.Model):
         if refresh_fastapi_app:
             self._reset_app()
         if "user_id" in vals:
-            self.env.transaction.invalidate_ormcache("default")
+            self.env.transaction.invalidate_ormcache("routing")
         return False
 
     @api.model
@@ -206,7 +206,7 @@ class FastapiEndpoint(models.Model):
         invalidate their cache as well. This is required to ensure that any change
         requiring a reset of the app is propagated to all the running instances.
         """
-        self.env.transaction.invalidate_ormcache("default")
+        self.env.transaction.invalidate_ormcache("routing")
 
     @api.model
     def _normalize_url_path(self, path) -> str:
@@ -251,12 +251,12 @@ class FastapiEndpoint(models.Model):
         return None
 
     @api.model
-    @api.ormcache()
+    @api.ormcache(cache="routing")
     def _get_id_by_root_path_map(self):
         return {r.root_path: r.id for r in self.search([])}
 
     @api.model
-    @api.ormcache("path")
+    @api.ormcache("path", cache="routing")
     def _get_id_for_path(self, path):
         id_by_path = self._get_id_by_root_path_map()
         root_path = self._find_first_matching_url_path(id_by_path.keys(), path)
@@ -293,7 +293,7 @@ class FastapiEndpoint(models.Model):
                 self._clear_fastapi_exception_handlers(route.app)
 
     @api.model
-    @api.ormcache("path")
+    @api.ormcache("path", cache="routing")
     def get_uid(self, path):
         record = self._get_endpoint(path)
         if not record:
