@@ -388,7 +388,12 @@ an API logs collection.</p>
 <div class="section" id="configuration">
 <h1><a class="toc-backref" href="#toc-entry-1">Configuration</a></h1>
 <p>In any log collection that has logging enabled, insert an activity type
-in “Error Activity type”.</p>
+in “Error Activity type”. An email template exists to notify user about
+api errors when an error is observered during API execution. API Error
+email provides information about API endpoint name, method, url,
+response headers, body and stack trace of the error. User can customize
+API error mail template under Settings &gt; Technical &gt; Email &gt; Email
+Templates.</p>
 </div>
 <div class="section" id="bug-tracker">
 <h1><a class="toc-backref" href="#toc-entry-2">Bug Tracker</a></h1>
