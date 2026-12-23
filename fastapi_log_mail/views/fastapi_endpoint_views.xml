@@ -20,6 +20,11 @@
                     groups="api_log.group_api_log"
                     invisible="not log_requests"
                 />
+                <field
+                    name="api_log_mail_error_email_address"
+                    groups="api_log.group_api_log"
+                    invisible="not log_requests"
+                />
             </field>
         </field>
     </record>
