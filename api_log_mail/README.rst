@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 ====================
 API Log notification
 ====================
@@ -17,7 +13,7 @@ API Log notification
 .. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
-.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Frest--framework-lightgray.png?logo=github
@@ -44,7 +40,12 @@ Configuration
 =============
 
 In any log collection that has logging enabled, insert an activity type
-in "Error Activity type".
+in "Error Activity type". An email template exists to notify user about
+api errors when an error is observered during API execution. API Error
+email provides information about API endpoint name, method, url,
+response headers, body and stack trace of the error. User can customize
+API error mail template under Settings > Technical > Email > Email
+Templates.
 
 Bug Tracker
 ===========

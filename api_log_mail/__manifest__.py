@@ -3,7 +3,7 @@
 
 {
     "name": "API Log notification",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "license": "AGPL-3",
     "author": "PyTech, Odoo Community Association (OCA)",
     "maintainers": [
@@ -16,4 +16,5 @@
         "api_log",
         "mail",
     ],
+    "data": ["data/mail_template.xml"],
 }

@@ -28,11 +28,8 @@ class TestFastapiLogMail(Common, MailCase):
         )
 
     def _set_mail_exception_template(self, app):
-        app.api_log_mail_exception_template_id = app.env["mail.template"].create(
-            {
-                "name": "Test exception email template",
-                "model_id": app.env.ref("api_log.model_api_log").id,
-            }
+        app.api_log_mail_exception_template_id = app.env.ref(
+            "api_log_mail.email_template_api_error"
         )
 
     @mute_logger("odoo.http", "odoo.addons.base.models.assetsbundle")
